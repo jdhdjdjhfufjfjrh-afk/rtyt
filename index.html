@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deutschlandticket — 266519</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #141920;
+      --bg-card: #212832;
+      --bg-box: #1c222b;
+      --bg-qr-wrap: #262f3d;
+      --border-card: #2f3846;
+      --border-box: #2c3543;
+      --gold: #f5b800;
+      --gold-glow: rgba(245, 184, 0, 0.28);
+      --text-main: #f3f6fa;
+      --text-muted: #8b949e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+
+    /* Основная карточка билета */
+    .ticket-card {
+      width: 100%;
+      max-width: 396px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55), 0 4px 14px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      animation: cardAppear 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes cardAppear {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Шапка с заголовком */
+    .ticket-header {
+      padding: 20px 20px 18px;
+      text-align: center;
+    }
+
+    .ticket-header h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    /* Жёлтая горизонтальная полоса */
+    .gold-divider {
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(90deg, #e5aa00 0%, #ffca28 50%, #e5aa00 100%);
+      box-shadow: 0 1px 8px rgba(245, 184, 0, 0.35);
+    }
+
+    /* Тело карточки */
+    .ticket-body {
+      padding: 18px 20px 22px;
+    }
+
+    /* Ряд из трёх транспортных иконок */
+    .badges-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 42px;
+      margin-bottom: 18px;
+      animation: fadeSlideUp 0.6s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .badge-item {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease;
+    }
+
+    .badge-item:hover {
+      transform: scale(1.1);
+    }
+
+    /* Контейнер QR / Aztec кода */
+    .qr-outer-box {
+      background-color: var(--bg-qr-wrap);
+      border: 1px solid #354154;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      box-shadow: 0 0 26px rgba(245, 184, 0, 0.09);
+      animation: fadeSlideUp 0.6s 0.14s cubic-bezier(0.16, 1, 0.3, 1) both,
+                 subtleGlow 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes subtleGlow {
+      0% {
+        box-shadow: 0 0 18px rgba(245, 184, 0, 0.07);
+        border-color: #323d4f;
+      }
+      100% {
+        box-shadow: 0 0 28px rgba(245, 184, 0, 0.16);
+        border-color: #424d5e;
+      }
+    }
+
+    .qr-white-plate {
+      background-color: #ffffff;
+      border-radius: 6px;
+      padding: 7px;
+      width: 212px;
+      height: 212px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .qr-white-plate img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 2px;
+    }
+
+    /* Блок с номером билета 266519 и анимированной полоской */
+    .ticket-number-box {
+      background-color: var(--bg-box);
+      border: 1px solid var(--border-box);
+      border-radius: 10px;
+      padding: 14px 28px 15px;
+      text-align: center;
+      margin-bottom: 16px;
+      animation: fadeSlideUp 0.6s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .ticket-number {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.8px;
+      line-height: 1.2;
+      margin-bottom: 11px;
+      text-shadow: 0 0 14px rgba(245, 184, 0, 0.22);
+    }
+
+    /* Анимация живой полосы проверки безопасности */
+    .progress-track {
+      position: relative;
+      width: 100%;
+      height: 4px;
+      background-color: #2f3846;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-runner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 26%;
+      background: linear-gradient(90deg, #e5aa00, #ffcf33, #e5aa00);
+      border-radius: 999px;
+      box-shadow: 0 0 10px rgba(245, 184, 0, 0.7);
+      animation: securitySweep 2.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes securitySweep {
+      0% {
+        left: 0%;
+        width: 22%;
+      }
+      50% {
+        width: 30%;
+      }
+      100% {
+        left: 78%;
+        width: 22%;
+      }
+    }
+
+    /* Сетка параметров 2x2 */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+      animation: fadeSlideUp 0.6s 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .detail-cell {
+      background-color: var(--bg-box);
+      border: 1px solid var(--border-box);
+      border-radius: 8px;
+      padding: 11px 12px;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .detail-cell:hover {
+      border-color: #3d485b;
+      background-color: #1f2630;
+    }
+
+    .detail-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .detail-value {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f3f6fa;
+      letter-spacing: -0.01em;
+    }
+
+    /* Тонкий разделитель */
+    .section-divider {
+      height: 1px;
+      background-color: var(--border-box);
+      margin: 14px 0;
+    }
+
+    /* Данные владельца билета */
+    .holder-section {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      animation: fadeSlideUp 0.6s 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .holder-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    .holder-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .holder-icon {
+      width: 15px;
+      height: 15px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .holder-right {
+      font-weight: 700;
+      color: #f3f6fa;
+    }
+
+    /* Примечание внизу карточки */
+    .footer-note {
+      font-size: 11.5px;
+      line-height: 1.48;
+      color: var(--text-muted);
+      animation: fadeSlideUp 0.6s 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes fadeSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 380px) {
+      .qr-white-plate {
+        width: 192px;
+        height: 192px;
+      }
+      .detail-value {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="ticket-card" aria-label="Deutschlandticket 266519">
+    <!-- Заголовок -->
+    <header class="ticket-header">
+      <h1>Deutschlandticket</h1>
+    </header>
+
+    <!-- Жёлтая линия -->
+    <div class="gold-divider"></div>
+
+    <div class="ticket-body">
+      <!-- Три логотипа-иконки -->
+      <div class="badges-row">
+        <!-- Левая синяя иконка eTicket / VDV -->
+        <div class="badge-item" style="background-color: #1565c0;" title="eTicket Deutschland">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M5 10.5C8.5 7 15.5 7 19 10.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M8 13.5C10.2 11.3 13.8 11.3 16 13.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="12" cy="16.5" r="1.6" fill="#ffffff"/>
+          </svg>
+        </div>
+
+        <!-- Центральная иконка D-TICKET с флагом Германии -->
+        <div class="badge-item" style="background-color: #181c22; border: 1px solid #353f4d; flex-direction: column; padding: 2px;" title="D-Ticket">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="3" width="16" height="3.5" rx="0.5" fill="#111111"/>
+            <rect x="4" y="6.5" width="16" height="3.5" fill="#dd0000"/>
+            <rect x="4" y="10" width="16" height="3.5" rx="0.5" fill="#ffce00"/>
+            <text x="12" y="20.5" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="4.4" font-weight="700" letter-spacing="0.2">D-TICKET</text>
+          </svg>
+        </div>
+
+        <!-- Правая красная иконка -->
+        <div class="badge-item" style="background-color: #d9232e;" title="ÖPNV / SPNV">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="7.5" r="2.6" fill="#ffffff"/>
+            <path d="M7.5 18.5C7.5 15.2 9.5 13 12 13C14.5 13 16.5 15.2 16.5 18.5" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Контейнер с QR-кодом -->
+      <div class="qr-outer-box">
+        <div class="qr-white-plate">
+          <img
+            src="https://api.ticketicking.xyz/uploads/1796095901862.jpeg"
+            alt="Deutschlandticket QR-Code"
+          />
+        </div>
+      </div>
+
+      <!-- Номер билета и бегущий индикатор -->
+      <div class="ticket-number-box">
+        <div class="ticket-number">266519</div>
+        <div class="progress-track">
+          <div class="progress-runner"></div>
+        </div>
+      </div>
+
+      <!-- Сетка с датами и параметрами -->
+      <div class="details-grid">
+        <div class="detail-cell">
+          <div class="detail-label">GÜLTIG VON</div>
+          <div class="detail-value">01.12.2026 · 00:00</div>
+        </div>
+
+        <div class="detail-cell">
+          <div class="detail-label">GÜLTIG BIS</div>
+          <div class="detail-value">01.01.2027 · 03:00</div>
+        </div>
+
+        <div class="detail-cell">
+          <div class="detail-label">GELTUNGSBEREICH</div>
+          <div class="detail-value">Deutschlandweit</div>
+        </div>
+
+        <div class="detail-cell">
+          <div class="detail-label">KLASSE</div>
+          <div class="detail-value">2. Klasse</div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Информация о владельце -->
+      <div class="holder-section">
+        <div class="holder-row">
+          <div class="holder-left">
+            <svg class="holder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span>Ticketinhaber*in</span>
+          </div>
+          <div class="holder-right">Vasile Cirja</div>
+        </div>
+
+        <div class="holder-row">
+          <div class="holder-left">
+            <svg class="holder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span>Geburtsdatum</span>
+          </div>
+          <div class="holder-right">09.03.1958</div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Нижний текст -->
+      <p class="footer-note">
+        Deutschlandweit gültig für eine Person in allen Nahverkehrsmitteln (ÖPNV/SPNV), 2. Klasse.
+      </p>
+    </div>
+  </main>
+
+</body>
+</html>
